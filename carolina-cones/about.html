@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us | Carolina Cones, Cornelius</title>
+  <meta name="description" content="A family-run ice cream stand in Cornelius, NC since 1983, with a model train, a playground and a mini merry-go-round out back.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600..900,0..100,0..1;1,9..144,600..900,0..100,0..1&family=Nunito+Sans:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="checker" aria-hidden="true"></div>
+  <header class="cc-head">
+    <nav class="container cc-head__row" aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu &amp; Flavors</a></li>
+      </ul>
+      <a class="logo" href="index.html" aria-label="Carolina Cones, since 1983, home">
+        <svg viewBox="0 0 400 140" aria-hidden="true">
+          <defs><path id="logo-arc" d="M14 92 Q 200 36 386 92"/></defs>
+          <text class="word word--shadow" transform="translate(3 3)"><textPath href="#logo-arc" startOffset="50%" text-anchor="middle">Carolina Cones</textPath></text>
+          <text class="word word--fill"><textPath href="#logo-arc" startOffset="50%" text-anchor="middle">Carolina Cones</textPath></text>
+          <text class="since" x="200" y="132" text-anchor="middle">since 1983</text>
+        </svg>
+      </a>
+      <ul class="nav nav--end">
+        <li><a href="about.html" aria-current="page">About Us</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <svg class="cc-head__edge" viewBox="0 0 380 36" aria-hidden="true">
+      <path class="fill" d="M0 0 H380 V1.5 C290 1.5 270 4.5 240 18.5 C210 32.5 170 32.5 140 18.5 C110 4.5 90 1.5 0 1.5 Z"/>
+      <path class="line" d="M0 1.5 C90 1.5 110 4.5 140 18.5 C170 32.5 210 32.5 240 18.5 C270 4.5 290 1.5 380 1.5"/>
+    </svg>
+  </header>
+
+  <main id="main">
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="sprinkles" aria-hidden="true">
+        <i style="--x:2%; --y:20%; --r:30deg"></i>
+        <i style="--x:4%; --y:70%; --r:-30deg; --c:var(--color-yellow)"></i>
+        <i style="--x:47%; --y:12%; --r:50deg; --c:var(--color-pink)"></i>
+        <i style="--x:49%; --y:86%; --r:-20deg"></i>
+        <i style="--x:96%; --y:16%; --r:-45deg; --c:var(--color-yellow)"></i>
+        <i style="--x:97%; --y:76%; --r:25deg; --c:var(--color-pink)"></i>
+      </div>
+      <div class="container about-hero__grid">
+        <div>
+          <h1 id="about-title">Made for memories since 1983</h1>
+          <p class="lead">For over 40 years, our family has served hand-scooped ice cream with a side of 1950s fun. Many of today’s parents first came here as kids.</p>
+          <div class="actions"><a class="btn" href="#visit">Plan your visit</a></div>
+        </div>
+        <figure class="about-hero__photo">
+          <img src="img/about-patio.webp" width="520" height="342" alt="The patio at Carolina Cones: a stone fountain in a flower bed, with the red-roofed stand and picnic tables behind">
+        </figure>
+      </div>
+    </section>
+
+    <section class="story" aria-label="Our story">
+      <div class="container">
+        <ul class="story__grid">
+          <li>
+            <figure class="snap" style="--tilt:-2deg"><img src="img/about-roots.webp" width="423" height="261" alt="Inside the stand: the ice cream counter with a model train running on a shelf above the menu boards"></figure>
+            <h2>Our roots</h2>
+            <p>We opened in Cornelius in 1983 and have stayed family-run ever since, across generations. Mom ran the counter for 15 years.</p>
+          </li>
+          <li>
+            <figure class="snap" style="--tilt:1.5deg"><img src="img/about-little-things.webp" width="258" height="264" alt="A mini merry-go-round lit up out back at night"></figure>
+            <h2>The little things</h2>
+            <p>A model train circling the shop, toy vending machines, a playground and a mini merry-go-round out back.</p>
+          </li>
+          <li>
+            <figure class="snap" style="--tilt:-1deg"><img src="img/about-banana-split.webp" width="264" height="255" alt="A banana split with three scoops, hot fudge, whipped cream and cherries"></figure>
+            <h2>Still a family tradition</h2>
+            <p>We hire local high school students for their first jobs and love being part of the Lake Norman community.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="container">
+        <div class="visit__card">
+          <div>
+            <h2 id="visit-title">Come see us</h2>
+            <ul class="visit__lines">
+              <li><a href="https://www.google.com/maps/search/?api=1&amp;query=20801+N+Main+St+Cornelius+NC">20801 N Main St, Cornelius</a></li>
+              <li><a href="tel:+17048928190">(704) 892-8190</a></li>
+              <li>Open seasonally, closing for the winter in November</li>
+            </ul>
+          </div>
+          <div class="actions">
+            <a class="btn btn--light" href="https://www.google.com/maps/search/?api=1&amp;query=20801+N+Main+St+Cornelius+NC">Get directions</a>
+            <a class="btn btn--ghost" href="menu.html">See our flavors</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cc-foot">
+    <div class="container cc-foot__row">
+      <ul class="cc-foot__info">
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=20801+N+Main+St+Cornelius+NC">20801 N Main St, Cornelius</a></li>
+        <li><a href="tel:+17048928190">(704) 892-8190</a></li>
+        <li><a href="../index.html">Pick another shop</a></li>
+      </ul>
+      <p class="cc-foot__note">A design concept, not the shop’s official website.</p>
+    </div>
+    <div class="checker checker--thin" aria-hidden="true"></div>
+  </footer>
+</body>
+</html>

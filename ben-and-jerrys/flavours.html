@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Flavours | Ben &amp; Jerry’s Davidson, NC</title>
+  <meta name="description" content="Classics, new favourites and non-dairy flavours at Ben & Jerry’s on Main Street in Davidson.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caprasimo&family=Nunito:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/logo.webp">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="band">
+    <svg class="cloud" style="left:-2%; top:44%; width:10%" viewBox="0 0 160 60" aria-hidden="true"><path d="M14 58 C2 58 0 40 14 36 C10 20 30 10 44 20 C50 4 80 0 90 16 C100 6 124 10 126 28 C142 26 156 40 148 54 C146 57 143 58 138 58 Z"/></svg>
+    <svg class="cloud" style="left:88%; top:33%; width:12%" viewBox="0 0 160 60" aria-hidden="true"><path d="M14 58 C2 58 0 40 14 36 C10 20 30 10 44 20 C50 4 80 0 90 16 C100 6 124 10 126 28 C142 26 156 40 148 54 C146 57 143 58 138 58 Z"/></svg>
+
+    <header class="site-head">
+      <div class="container site-head__row">
+        <a class="brand" href="index.html">
+          <img src="img/logo.webp" width="1153" height="329" alt="Ben &amp; Jerry’s">
+          <span class="brand__town">Davidson, NC</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="flavours.html" aria-current="page">Flavours</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html#events">Events &amp; Catering</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container flv-head">
+      <h1>Our Flavours</h1>
+      <p class="lead">Scoop into our classics, new favourites, and non-dairy delights.</p>
+      <form class="filters" aria-label="Filter flavours" data-filters>
+        <label class="select">
+          <span class="visually-hidden">How you want it</span>
+          <select id="serving" name="serving">
+            <option value="cup">Cups &amp; Cones</option>
+            <option value="shake">Shakes</option>
+            <option value="sundae">Sundaes</option>
+          </select>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </label>
+        <span class="filters__rule" aria-hidden="true"></span>
+        <label class="select">
+          <span class="visually-hidden">Flavour family</span>
+          <select id="family" name="family">
+            <option value="all">All Flavours</option>
+            <option value="chocolate">Chocolate</option>
+            <option value="cookie">Cookie Dough</option>
+            <option value="fruit">Fruity</option>
+            <option value="caramel">Caramel &amp; Nutty</option>
+          </select>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </label>
+        <span class="filters__rule" aria-hidden="true"></span>
+        <label class="check">
+          <input type="checkbox" id="nondairy" name="nondairy">
+          <span class="check__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span>Non-Dairy Only</span>
+        </label>
+      </form>
+    </div>
+    <svg class="band__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C 120 6 240 6 360 30 C 480 54 600 54 720 30 C 840 6 960 6 1080 30 C 1200 54 1320 54 1440 30 V80 H0 Z"/></svg>
+  </div>
+
+  <main id="main" class="flv container">
+    <p class="flv__serving" data-serving-note aria-live="polite">Every flavour below comes by the scoop, in a cup or a cone.</p>
+
+    <h2 class="visually-hidden">Scoop shop favourites</h2>
+    <ul class="flv-grid" data-flavours>
+      <li class="flv-card" data-family="chocolate" data-nondairy="no">
+        <img src="img/scoop-chocolate-fudge-brownie.webp" width="384" height="300" alt="A scoop of Chocolate Fudge Brownie ice cream">
+        <h3>Chocolate Fudge Brownie</h3>
+        <p>Chocolate ice cream with fudge brownies.</p>
+      </li>
+      <li class="flv-card" data-family="cookie" data-nondairy="no">
+        <img src="img/scoop-chocolate-chip-cookie-dough.webp" width="384" height="300" alt="A scoop of Chocolate Chip Cookie Dough ice cream">
+        <h3>Chocolate Chip Cookie Dough</h3>
+        <p>Vanilla ice cream with chunks of cookie dough.</p>
+      </li>
+      <li class="flv-card" data-family="fruit" data-nondairy="no">
+        <img src="img/scoop-cherry-garcia.webp" width="384" height="300" alt="A scoop of Cherry Garcia ice cream">
+        <h3>Cherry Garcia</h3>
+        <p>Cherry ice cream with cherries and fudge flakes.</p>
+      </li>
+      <li class="flv-card" data-family="cookie caramel" data-nondairy="no">
+        <img src="img/scoop-caramel-chip-cookie-dough.webp" width="384" height="300" alt="A scoop of Caramel Chip Cookie Dough ice cream">
+        <h3>Caramel Chip Cookie Dough</h3>
+        <p>Caramel ice cream with chunks of cookie dough.</p>
+      </li>
+    </ul>
+
+    <div class="flv-more" id="more-flavours" data-more>
+      <h2>More flavours in the case</h2>
+      <ul class="flv-list" data-flavours>
+        <li data-family="chocolate cookie" data-nondairy="no">
+          <h3>Half Baked</h3>
+          <p>Chocolate and vanilla ice creams with gobs of cookie dough and fudge brownies.</p>
+        </li>
+        <li data-family="chocolate caramel" data-nondairy="no">
+          <h3>Phish Food</h3>
+          <p>Chocolate ice cream with marshmallow and caramel swirls and fudge fish.</p>
+        </li>
+        <li data-family="fruit caramel" data-nondairy="no">
+          <h3>Chunky Monkey</h3>
+          <p>Banana ice cream with fudge chunks and walnuts.</p>
+        </li>
+        <li data-family="caramel" data-nondairy="no">
+          <h3>Americone Dream</h3>
+          <p>Vanilla ice cream with fudge-covered waffle cone pieces and a caramel swirl.</p>
+        </li>
+        <li data-family="fruit" data-nondairy="no">
+          <h3>Strawberry Cheesecake</h3>
+          <p>Strawberry cheesecake ice cream with strawberries and a graham cracker swirl.</p>
+        </li>
+        <li data-family="cookie chocolate caramel" data-nondairy="no">
+          <h3>Tonight Dough</h3>
+          <p>Caramel and chocolate ice creams with chocolate cookie swirls and gobs of cookie dough.</p>
+        </li>
+        <li data-family="chocolate" data-nondairy="yes">
+          <h3>Non-Dairy Chocolate Fudge Brownie</h3>
+          <span class="tag">Non-dairy</span>
+          <p>Chocolate non-dairy frozen dessert with fudge brownies.</p>
+        </li>
+        <li data-family="cookie" data-nondairy="yes">
+          <h3>Non-Dairy Chocolate Chip Cookie Dough</h3>
+          <span class="tag">Non-dairy</span>
+          <p>Vanilla non-dairy frozen dessert with gobs of chocolate chip cookie dough.</p>
+        </li>
+      </ul>
+    </div>
+
+    <p class="flv-empty" data-empty hidden>No flavours match those filters. Pick “All Flavours” or untick “Non-Dairy Only” to see more.</p>
+
+    <button class="more-toggle" type="button" aria-expanded="true" aria-controls="more-flavours" data-more-toggle hidden>
+      <span class="more-toggle__pill"><span data-more-label>Fewer flavours</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </button>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container site-foot__row">
+      <div class="site-foot__info">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=202+S+Main+St+Davidson+NC+28036">202 S Main St, Davidson, NC 28036</a>
+        <a href="tel:+17048920604">(704) 892-0604</a>
+        <a href="../index.html">Pick another shop</a>
+      </div>
+      <p class="site-foot__note">A design concept for the Davidson scoop shop, not an official Ben &amp; Jerry’s website. Ask at the counter for ingredient and allergen details.</p>
+    </div>
+  </footer>
+
+  <script src="flavours.js"></script>
+</body>
+</html>

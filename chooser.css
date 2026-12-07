@@ -1,0 +1,116 @@
+/* Hallmark · shape: split chooser, two worlds side by side · genre: playful · theme: brand (by request: both shops, from the user's Figma files)
+ * paper: #5EC3F7 sky | #FFF8E6 parlour cream · accent: #FFCC3D sun yellow | #B31E2D cherry red · display: Fraunces · body: Nunito Sans · outlier: Caprasimo for the Ben & Jerry's side · hero: one headline badge over a split screen · nav: none, the two buttons are the navigation · footer: one line · signature: each half is a doorway, the whole half lifts its button on hover
+ * axes: light/roman-serif/chromatic-yellow · posture: playful · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 · weakest: E, two brand systems on one screen; kept each half in its own palette and let the neutral badge carry the page voice */
+/* Hallmark · waive 65 · the cream half with Fraunces and cherry red · it is the Carolina Cones half, taken from the user's own Figma file for that parlour */
+/* Hallmark · waive 24b · the halves pad by viewport height · so both shop doorways and their buttons sit on one laptop screen */
+/* Hallmark · dismissed F4 · two filled buttons on purpose, one per shop, each in its own shop's colours */
+@import url("./shared/base.css");
+
+:root {
+  --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 520ms;
+  --container: 1440px; --gutter: clamp(24px, 4.4vw, 64px);
+  --z-raised: 10; --z-badge: 20;
+
+  --color-paper: #FFFDF8;
+  --color-paper-2: #FFF8E6;
+  --color-paper-3: #F5E9CC;
+  --color-ink: #231815;
+  --color-ink-2: #3A2A25;
+  --color-muted: #6B5850;
+  --color-rule: #EBC6C6;
+  --color-accent: #B31E2D;
+  --color-accent-ink: #FFF8E6;
+  --color-focus: #231815;
+  --color-shadow: rgb(35 24 21 / 0.28);
+
+  --color-bj-ink: #1D1B19;
+  --color-bj-sky: #5EC3F7;
+  --color-bj-cloud: #F8FCFF;
+  --color-bj-grass: #87D45C;
+  --color-bj-grass-2: #6DBE45;
+  --color-bj-sun: #FFCC3D;
+  --color-bj-sun-2: #FFE27F;
+  --color-cc-red: #B31E2D;
+  --color-cc-red-2: #8E1421;
+  --color-cc-cream: #FFF8E6;
+  --color-cc-halo: #F7C3CF;
+  --color-cc-teal: #3DB8B6;
+  --color-cc-pink: #F28CB0;
+  --color-cc-yellow: #F2C230;
+  --color-white: #FFFDF9;
+  --color-glow: rgb(255 255 255 / 0.55);
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Caprasimo", ui-serif, Georgia, serif;
+  --radius-pill: 999px;
+}
+body { background: var(--color-paper); color: var(--color-ink); }
+.skip { position: absolute; left: var(--space-md); top: -100px; z-index: 50; padding: var(--space-xs) var(--space-md); background: var(--color-paper); border: 2px solid var(--color-ink); border-radius: var(--radius-pill); font-weight: 800; }
+.skip:focus-visible { top: var(--space-md); }
+
+.pick { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: max(620px, 100svh); }
+
+.pick__head { position: absolute; z-index: var(--z-badge); left: 50%; top: clamp(56px, 9vh, 88px); width: min(92vw, 640px); padding: var(--space-lg) var(--space-xl) var(--space-lg); transform: translateX(-50%); background: var(--color-paper); border: 2px solid var(--color-ink); border-radius: 28px; box-shadow: 0 18px 36px -24px var(--color-shadow); text-align: center; }
+.pick__head h1 { margin-inline: auto; font-size: clamp(2.1rem, min(3.6vw, 6.6vh), 3.25rem); font-weight: 800; letter-spacing: -0.015em; line-height: 1.05; color: var(--color-ink); max-width: none; }
+.pick__head p { margin: var(--space-xs) auto 0; font-size: var(--text-lg); color: var(--color-ink-2); max-width: 48ch; }
+
+.half { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-md); padding: clamp(220px, 34vh, 300px) var(--gutter) clamp(150px, 26vh, 240px); overflow: clip; text-align: center; }
+.half__logo { position: relative; z-index: var(--z-raised); width: clamp(220px, 22vw, 320px); height: auto; }
+.half__town { position: relative; z-index: var(--z-raised); font-weight: 800; font-size: var(--text-lg); }
+
+/* Each button stretches over its whole half: hover anywhere lights it up */
+.pick-btn { position: relative; z-index: var(--z-raised); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 64px; margin-top: var(--space-sm); padding: 0 clamp(28px, 2.6vw, 44px); border-radius: var(--radius-pill); font-family: var(--font-body); font-size: clamp(1.15rem, 1.5vw, 1.45rem); font-weight: 800; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.pick-btn::after { content: ""; position: absolute; inset: -100vh -100vw; }
+.half { isolation: isolate; }
+.pick-btn:active { transform: translateY(2px); }
+.pick-btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 5px; }
+
+/* Ben & Jerry's half */
+.half--bj { background: var(--color-bj-sky); color: var(--color-bj-ink); }
+.half--bj .half__town { font-family: var(--font-outlier); font-weight: 400; font-size: clamp(1.15rem, 1.4vw, 1.4rem); }
+.pick-btn--bj { border: 3px solid var(--color-bj-ink); background: var(--color-bj-sun); color: var(--color-bj-ink); box-shadow: 0 6px 0 var(--color-bj-ink); }
+.pick-btn--bj:hover { background: var(--color-bj-sun-2); transform: translateY(-4px); box-shadow: 0 10px 0 var(--color-bj-ink), 0 0 0 8px var(--color-glow); }
+.pick-btn--bj:active { box-shadow: 0 2px 0 var(--color-bj-ink); }
+.cloud { position: absolute; z-index: 0; pointer-events: none; }
+.cloud path { fill: var(--color-bj-cloud); }
+.hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(120px, 20vh, 190px); z-index: 1; }
+.hills .back { fill: var(--color-bj-grass-2); stroke: var(--color-bj-ink); stroke-width: 3; }
+.hills .front { fill: var(--color-bj-grass); stroke: var(--color-bj-ink); stroke-width: 3; }
+.peek-cow { position: absolute; z-index: 2; left: 7%; bottom: -26%; width: clamp(130px, 13vw, 200px); height: auto; transform: translateY(0); transition: transform var(--dur-long) var(--ease-out); }
+.half--bj:has(.pick-btn:hover) .peek-cow, .half--bj:has(.pick-btn:focus-visible) .peek-cow { transform: translateY(-14%) rotate(-3deg); }
+
+/* Carolina Cones half */
+.half--cc { background: var(--color-cc-cream); color: var(--color-ink); }
+.half--cc::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 40px; background: conic-gradient(var(--color-cc-red) 25%, var(--color-white) 0 50%, var(--color-cc-red) 0 75%, var(--color-white) 0) 0 0 / 40px 40px; }
+.half--cc .half__town { color: var(--color-ink-2); }
+.wordmark { position: relative; z-index: var(--z-raised); width: clamp(260px, 26vw, 380px); height: auto; overflow: visible; }
+.wordmark .word { font-family: var(--font-display); font-weight: 900; font-size: 50px; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; }
+.wordmark .word--shadow { fill: var(--color-ink); }
+.wordmark .word--fill { fill: var(--color-cc-red); }
+.pick-btn--cc { border: 2px solid var(--color-cc-red); background: var(--color-cc-red); color: var(--color-cc-cream); box-shadow: 0 0 0 0 var(--color-cc-halo); }
+.pick-btn--cc:hover { background: var(--color-cc-red-2); border-color: var(--color-cc-red-2); transform: translateY(-3px); box-shadow: 0 0 0 7px var(--color-cc-halo), 0 14px 22px -12px var(--color-shadow); }
+.floor { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(110px, 20vh, 190px); overflow: clip; perspective: 380px; z-index: 1; border-top: 1.5px solid var(--color-rule); }
+.floor::before { content: ""; position: absolute; left: -70%; right: -70%; top: 0; height: 320%; background: conic-gradient(var(--color-cc-red) 25%, var(--color-white) 0 50%, var(--color-cc-red) 0 75%, var(--color-white) 0) 50% 0 / 104px 104px; transform: rotateX(56deg); transform-origin: 50% 0; }
+.snap { position: absolute; z-index: 2; right: 7%; bottom: 9%; width: clamp(120px, 11vw, 170px); margin: 0; padding: var(--space-xs) var(--space-xs) var(--space-lg); background: var(--color-white); box-shadow: 0 14px 24px -12px var(--color-shadow); transform: rotate(5deg); transition: transform var(--dur-long) var(--ease-out); }
+.snap img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.half--cc:has(.pick-btn:hover) .snap, .half--cc:has(.pick-btn:focus-visible) .snap { transform: rotate(-3deg) translateY(-12px); }
+.sprinkles { position: absolute; inset: 0; pointer-events: none; }
+.sprinkles i { position: absolute; left: var(--x); top: var(--y); width: 14px; height: 4px; border-radius: 2px; background: var(--c, var(--color-cc-teal)); transform: rotate(var(--r, 30deg)); opacity: 0.85; }
+
+.pick__foot p { margin-inline: auto; }
+.pick__foot { padding: var(--space-md) var(--gutter); background: var(--color-paper); border-top: 2px solid var(--color-ink); font-size: var(--text-sm); color: var(--color-muted); text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pick-btn:hover, .pick-btn:active { transform: none; }
+  .half--bj:has(.pick-btn:hover) .peek-cow, .half--cc:has(.pick-btn:hover) .snap { transform: none; }
+}
+@media (max-width: 52rem) {
+  .pick { grid-template-columns: minmax(0, 1fr); }
+  .pick__head { position: relative; left: auto; top: auto; transform: none; width: auto; margin: var(--space-lg) var(--gutter); grid-column: 1 / -1; }
+  .half { padding-block: var(--space-2xl) clamp(150px, 26vh, 220px); min-height: 70svh; }
+}

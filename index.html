@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pick your scoop shop | Ben &amp; Jerry’s Davidson or Carolina Cones</title>
+  <meta name="description" content="Two Lake Norman ice cream shops: Ben & Jerry’s in Davidson and Carolina Cones in Cornelius. Choose one to step inside.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&family=Nunito+Sans:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="chooser.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the shops</a>
+
+  <main id="main" class="pick">
+    <header class="pick__head">
+      <h1>Pick your scoop shop</h1>
+      <p>Two Lake Norman ice cream shops. Choose one to step inside.</p>
+    </header>
+
+    <section class="half half--bj" aria-label="Ben &amp; Jerry’s, Davidson">
+      <svg class="cloud" style="left:6%; top:16%; width:20%" viewBox="0 0 160 60" aria-hidden="true"><path d="M14 58 C2 58 0 40 14 36 C10 20 30 10 44 20 C50 4 80 0 90 16 C100 6 124 10 126 28 C142 26 156 40 148 54 C146 57 143 58 138 58 Z"/></svg>
+      <svg class="cloud" style="left:74%; top:58%; width:16%" viewBox="0 0 160 60" aria-hidden="true"><path d="M14 58 C2 58 0 40 14 36 C10 20 30 10 44 20 C50 4 80 0 90 16 C100 6 124 10 126 28 C142 26 156 40 148 54 C146 57 143 58 138 58 Z"/></svg>
+      <img class="half__logo" src="ben-and-jerrys/img/logo.webp" width="1153" height="329" alt="Ben &amp; Jerry’s">
+      <p class="half__town">Davidson, NC</p>
+      <a class="pick-btn pick-btn--bj" href="ben-and-jerrys/index.html">Choose Ben &amp; Jerry’s</a>
+      <svg class="hills" viewBox="0 0 720 190" preserveAspectRatio="none" aria-hidden="true">
+        <path class="back" vector-effect="non-scaling-stroke" d="M-10 36 C 140 10 300 6 420 24 C 540 42 620 28 730 22 V200 H-10 Z"/>
+        <path class="front" vector-effect="non-scaling-stroke" d="M-10 80 C 160 56 320 58 460 74 C 580 88 660 76 730 70 V200 H-10 Z"/>
+      </svg>
+      <img class="peek-cow" src="ben-and-jerrys/img/cow.webp" width="596" height="1232" alt="">
+    </section>
+
+    <section class="half half--cc" aria-label="Carolina Cones, Cornelius">
+      <div class="sprinkles" aria-hidden="true">
+        <i style="--x:8%; --y:20%; --r:30deg"></i>
+        <i style="--x:16%; --y:58%; --r:-25deg; --c:var(--color-cc-yellow)"></i>
+        <i style="--x:6%; --y:70%; --r:60deg; --c:var(--color-cc-pink)"></i>
+        <i style="--x:90%; --y:22%; --r:-40deg; --c:var(--color-cc-pink)"></i>
+        <i style="--x:84%; --y:44%; --r:20deg; --c:var(--color-cc-yellow)"></i>
+        <i style="--x:93%; --y:58%; --r:-60deg"></i>
+      </div>
+      <svg class="wordmark" viewBox="0 0 400 110" role="img" aria-label="Carolina Cones">
+        <defs><path id="pick-arc" d="M14 92 Q 200 36 386 92"/></defs>
+        <text class="word word--shadow" transform="translate(3 3)"><textPath href="#pick-arc" startOffset="50%" text-anchor="middle">Carolina Cones</textPath></text>
+        <text class="word word--fill"><textPath href="#pick-arc" startOffset="50%" text-anchor="middle">Carolina Cones</textPath></text>
+      </svg>
+      <p class="half__town">Cornelius, NC, since 1983</p>
+      <a class="pick-btn pick-btn--cc" href="carolina-cones/index.html">Choose Carolina Cones</a>
+      <figure class="snap" aria-hidden="true"><img src="carolina-cones/img/sundae-glass.webp" width="540" height="675" alt=""></figure>
+      <div class="floor" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer class="pick__foot">
+    <p>A design concept for two Lake Norman ice cream shops. Neither page is an official website of the shop it shows.</p>
+  </footer>
+</body>
+</html>

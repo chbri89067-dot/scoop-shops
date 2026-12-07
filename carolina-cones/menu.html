@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Parlour Menu | Carolina Cones, Cornelius</title>
+  <meta name="description" content="Scoops and cones, sundaes and boats, shakes, soft serve and Italian ice at Carolina Cones in Cornelius, NC.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600..900,0..100,0..1;1,9..144,600..900,0..100,0..1&family=Nunito+Sans:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>.sheet { display: block; position: static; margin: 2rem auto; } .sheet__close { display: none; }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="checker" aria-hidden="true"></div>
+  <header class="cc-head">
+    <nav class="container cc-head__row" aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html" aria-current="page">Menu &amp; Flavors</a></li>
+      </ul>
+      <a class="logo" href="index.html" aria-label="Carolina Cones, since 1983, home">
+        <svg viewBox="0 0 400 140" aria-hidden="true">
+          <defs><path id="logo-arc" d="M14 92 Q 200 36 386 92"/></defs>
+          <text class="word word--shadow" transform="translate(3 3)"><textPath href="#logo-arc" startOffset="50%" text-anchor="middle">Carolina Cones</textPath></text>
+          <text class="word word--fill"><textPath href="#logo-arc" startOffset="50%" text-anchor="middle">Carolina Cones</textPath></text>
+          <text class="since" x="200" y="132" text-anchor="middle">since 1983</text>
+        </svg>
+      </a>
+      <ul class="nav nav--end">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="about.html#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <svg class="cc-head__edge" viewBox="0 0 380 36" aria-hidden="true">
+      <path class="fill" d="M0 0 H380 V1.5 C290 1.5 270 4.5 240 18.5 C210 32.5 170 32.5 140 18.5 C110 4.5 90 1.5 0 1.5 Z"/>
+      <path class="line" d="M0 1.5 C90 1.5 110 4.5 140 18.5 C170 32.5 210 32.5 240 18.5 C270 4.5 290 1.5 380 1.5"/>
+    </svg>
+  </header>
+
+  <main id="main" class="menu">
+    <div class="sprinkles" aria-hidden="true">
+      <i style="--x:5%; --y:9%; --r:40deg; --c:var(--color-pink)"></i>
+      <i style="--x:10%; --y:15%; --r:70deg; --c:var(--color-yellow)"></i>
+      <i style="--x:14%; --y:6%; --r:-40deg; --c:var(--color-yellow)"></i>
+      <i style="--x:8%; --y:22%; --r:-30deg"></i>
+      <i style="--x:3%; --y:28%; --r:-20deg"></i>
+      <i style="--x:80%; --y:8%; --r:40deg"></i>
+      <i style="--x:86%; --y:16%; --r:-50deg; --c:var(--color-pink)"></i>
+      <i style="--x:91%; --y:6%; --r:-60deg; --c:var(--color-yellow)"></i>
+      <i style="--x:95%; --y:14%; --r:-20deg"></i>
+      <i style="--x:88%; --y:26%; --r:50deg; --c:var(--color-pink)"></i>
+    </div>
+
+    <div class="container">
+      <h1 class="banner"><span>The Parlour Menu</span></h1>
+
+      <ul class="menu__grid">
+        <li class="menu-card">
+          <figure class="menu-card__pic"><img src="img/menu-cone.webp" width="206" height="460" alt="Two scoops of cookie dough ice cream on a waffle cone"></figure>
+          <div>
+            <h2>Scoops &amp; Cones</h2>
+            <p class="menu-card__desc">Hand-scooped ice cream in 46 flavors.</p>
+            <dl class="prices">
+              <div><dt>Kid’s Scoop</dt><dd>$3.75</dd></div>
+              <div><dt>Single Scoop</dt><dd>$4.50</dd></div>
+              <div><dt>Double Scoop</dt><dd>$6.25</dd></div>
+              <div><dt>Triple Scoop</dt><dd>$7.75</dd></div>
+            </dl>
+          </div>
+          <button class="btn" type="button" data-dialog="dlg-flavors">Choose a Flavor</button>
+        </li>
+        <li class="menu-card">
+          <figure class="menu-card__pic"><img src="img/menu-sundae.webp" width="216" height="390" alt="A hot fudge sundae with whipped cream and a cherry in a glass dish"></figure>
+          <div>
+            <h2>Sundaes &amp; Boats</h2>
+            <p class="menu-card__desc">Classic favorites, piled high and fully customizable.</p>
+            <dl class="prices">
+              <div><dt>Sundaes</dt><dd><small>from</small> $6.95</dd></div>
+              <div><dt>Banana Split</dt><dd>$9.50</dd></div>
+              <div><dt>Boats</dt><dd><small>from</small> $7.50</dd></div>
+            </dl>
+          </div>
+          <button class="btn" type="button" data-dialog="dlg-treats">Build a Treat</button>
+        </li>
+        <li class="menu-card">
+          <figure class="menu-card__pic"><img src="img/menu-shake.webp" width="204" height="400" alt="A strawberry milkshake with whipped cream and a striped straw"></figure>
+          <div>
+            <h2>Shakes &amp; More</h2>
+            <p class="menu-card__desc">Milkshakes, soft serve, Italian ice and seasonal specials.</p>
+            <dl class="prices">
+              <div><dt>Milkshakes</dt><dd>$6.50</dd></div>
+              <div><dt>Soft Serve</dt><dd>$4.25</dd></div>
+              <div><dt>Italian Ice</dt><dd>$4.50</dd></div>
+            </dl>
+          </div>
+          <button class="btn" type="button" data-dialog="dlg-shakes">View Options</button>
+        </li>
+      </ul>
+
+      <div class="helpbar">
+        <button type="button" data-dialog="dlg-flavors">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg>
+          Looking for a particular flavor?
+        </button>
+        <span class="helpbar__rule" aria-hidden="true"></span>
+        <button type="button" data-dialog="dlg-allergens">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+          Dietary &amp; allergen information
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="sheet" id="dlg-flavors" aria-labelledby="dlg-flavors-title">
+    <div class="sheet__body">
+      <h2 id="dlg-flavors-title">Choose a flavor</h2>
+      <p>We keep 46 flavors in the case, and the lineup changes through the season. A few you might find there:</p>
+      <ul class="cols">
+        <li>Strawberry</li><li>Peach</li><li>Chocolate</li><li>Cookies and Cream</li>
+        <li>Black Cherry</li><li>Birthday Cake</li><li>Butter Pecan</li><li>Vanilla</li>
+      </ul>
+      <p>Looking for one in particular? Call and we’ll check the case for you.</p>
+      <div class="actions"><a class="btn" href="tel:+17048928190">Call (704) 892-8190</a></div>
+    </div>
+    <button class="sheet__close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </dialog>
+
+  <dialog class="sheet" id="dlg-treats" aria-labelledby="dlg-treats-title">
+    <div class="sheet__body">
+      <h2 id="dlg-treats-title">Build a treat</h2>
+      <ol>
+        <li>Pick the dish: a sundae (from $6.95), a banana split ($9.50) or a boat (from $7.50).</li>
+        <li>Pick your ice cream from the 46 flavors in the case.</li>
+        <li>Tell us your sauces and toppings at the window.</li>
+      </ol>
+      <div class="actions"><a class="btn" href="about.html#visit">Plan your visit</a></div>
+    </div>
+    <button class="sheet__close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </dialog>
+
+  <dialog class="sheet" id="dlg-shakes" aria-labelledby="dlg-shakes-title">
+    <div class="sheet__body">
+      <h2 id="dlg-shakes-title">Shakes &amp; more</h2>
+      <dl class="prices">
+        <div><dt>Milkshakes</dt><dd>$6.50</dd></div>
+        <div><dt>Soft Serve</dt><dd>$4.25</dd></div>
+        <div><dt>Italian Ice</dt><dd>$4.50</dd></div>
+      </dl>
+      <p>Seasonal specials change through the year. Ask at the window what’s on today.</p>
+      <div class="actions"><a class="btn" href="tel:+17048928190">Call (704) 892-8190</a></div>
+    </div>
+    <button class="sheet__close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </dialog>
+
+  <dialog class="sheet" id="dlg-allergens" aria-labelledby="dlg-allergens-title">
+    <div class="sheet__body">
+      <h2 id="dlg-allergens-title">Dietary &amp; allergen information</h2>
+      <p>Ask before you order: we can tell you what goes into any flavor, sauce or topping.</p>
+      <p>If you have a food allergy, tell us at the window or call ahead before your visit.</p>
+      <div class="actions"><a class="btn" href="tel:+17048928190">Call (704) 892-8190</a></div>
+    </div>
+    <button class="sheet__close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </dialog>
+
+  <footer class="cc-foot">
+    <div class="container cc-foot__row">
+      <ul class="cc-foot__info">
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=20801+N+Main+St+Cornelius+NC">20801 N Main St, Cornelius</a></li>
+        <li><a href="tel:+17048928190">(704) 892-8190</a></li>
+        <li><a href="../index.html">Pick another shop</a></li>
+      </ul>
+      <p class="cc-foot__note">Open seasonally, closing for the winter in November. A design concept, not the shop’s official website.</p>
+    </div>
+    <div class="checker checker--thin" aria-hidden="true"></div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('[data-dialog]').forEach((btn) => {
+      const dlg = document.getElementById(btn.dataset.dialog);
+      if (!dlg || typeof dlg.showModal !== 'function') return;
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.addEventListener('click', () => dlg.showModal());
+    });
+    document.querySelectorAll('dialog.sheet').forEach((dlg) => {
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+      dlg.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+    });
+  </script>
+</body>
+</html>
