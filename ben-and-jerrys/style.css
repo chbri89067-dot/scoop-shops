@@ -1,6 +1,6 @@
 /* Hallmark · shape: kept (user's Figma mockups: home, flavours, about) · genre: playful · theme: brand (by request: the user's Ben & Jerry's Davidson Figma file)
  * paper: #FFF8EC cream under #5EC3F7 sky · accent: #FFCC3D sun yellow · display: Caprasimo · body: Nunito (from the user's mockup) · hero: the daydreaming cow on the hill, headline left · nav: logo left, four underlined links right · footer: ink band, address and phone · signature: chunky black outlines with a hard drop shadow on every control, lifting on hover
- * axes: light/display-heavy/chromatic-yellow · posture: playful · contrast: pass · fold: pass · v2.0.0 */
+ * axes: light/display-heavy/chromatic-yellow · posture: playful · contrast: pass · fold: pass · copy: verbatim (the user's mockup copy, the opening hours set exactly as the user wrote them) · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V3 · weakest: V, the layout is the user's approved mockup by design; variety went into the controls (outlined, lifting buttons) instead of the structure */
 /* Hallmark · answered F12 · Nunito is on the banned-as-default list, kept because the user's Figma file for the Davidson shop sets it */
 /* Hallmark · dismissed 3 · the three value cards are the user's approved About mockup for the Davidson shop */
@@ -25,7 +25,7 @@ body { background: var(--color-paper); color: var(--color-ink-2); }
 .brand:hover { transform: rotate(-2deg) scale(1.03); }
 
 .nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-xs) clamp(var(--space-md), 2vw, var(--space-xl)); margin: 0; padding: var(--space-md) 0 0; list-style: none; }
-.nav a { position: relative; isolation: isolate; display: inline-block; padding: var(--space-3xs) var(--space-xs); font-family: var(--font-display); font-size: clamp(1.1rem, 1.55vw, 1.55rem); color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; transition: color var(--dur-short) var(--ease-out); }
+.nav a { position: relative; isolation: isolate; display: inline-block; padding: var(--space-3xs) var(--space-xs); font-family: var(--font-body); font-weight: 800; font-size: clamp(1.05rem, 1.7vw, 1.6rem); color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; transition: color var(--dur-short) var(--ease-out); }
 .nav a::before { content: ""; position: absolute; inset: 8% -2px -6px; z-index: -1; border-radius: 10px; background: var(--color-accent); border: 2px solid var(--color-ink); transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-short) var(--ease-out); }
 .nav a:hover::before { transform: scaleX(1); }
 .nav a[aria-current="page"] { text-decoration-thickness: 5px; }
@@ -50,22 +50,34 @@ body { background: var(--color-paper); color: var(--color-ink-2); }
 
 /* ---------- Home ---------- */
 .screen { position: relative; display: flex; flex-direction: column; min-height: max(620px, 100svh); background: var(--color-sky); overflow: clip; }
-.home-hero { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-.home-hero__copy { position: relative; z-index: var(--z-raised); padding-top: clamp(var(--space-sm), 3vh, var(--space-xl)); }
-.home-hero h1 { max-width: none; font-size: var(--text-display); line-height: 1.02; color: var(--color-ink); }
+.screen--home { --hills-h: clamp(100px, 16vh, 170px); }
+.site-head--home .brand img { width: clamp(220px, 25vw, 360px); }
+.site-head--home .brand__town { font-size: clamp(1.05rem, 1.6vw, 1.45rem); }
+.site-head--home .nav { padding-top: clamp(var(--space-md), 2.3vw, 32px); }
+.home-hero { flex: 1; padding-bottom: calc(var(--hills-h) + clamp(var(--space-md), 2.5vh, var(--space-2xl))); }
+.home-hero__copy { position: relative; z-index: var(--z-raised); padding-top: clamp(var(--space-2xs), 1vh, var(--space-lg)); }
+.home-hero h1 { max-width: none; font-size: clamp(2.75rem, min(5.5vw, 8.8vh), 5.5rem); line-height: 1.1; color: var(--color-ink); }
 .home-hero h1 span { display: block; }
-.home-hero .lead { max-width: 23ch; margin-top: clamp(var(--space-md), 3vh, var(--space-xl)); font-weight: 700; color: var(--color-ink-2); }
-
-.field { position: relative; z-index: 2; margin-top: var(--space-lg); padding-top: clamp(56px, 9vh, 88px); padding-bottom: clamp(var(--space-lg), 5vh, var(--space-2xl)); }
-.field__hills { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-.field__hills .back { fill: var(--color-grass-2); stroke: var(--color-ink); stroke-width: 3; }
-.field__hills .front { fill: var(--color-grass); stroke: var(--color-ink); stroke-width: 3; }
-.tuft { position: absolute; width: 22px; height: 14px; fill: none; stroke: var(--color-ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.facts { display: flex; flex-wrap: wrap; gap: clamp(var(--space-xs), 1.5vh, var(--space-md)) clamp(var(--space-lg), 2.4vw, var(--space-xl)); margin: clamp(var(--space-md), 2.6vh, 32px) 0 0; padding: 0; list-style: none; font-size: clamp(1.0625rem, min(1.5vw, 2.6vh), 1.4rem); font-weight: 700; color: var(--color-ink); }
+.facts__wide { flex-basis: 100%; }
+.facts li, .facts a { display: inline-flex; align-items: center; gap: var(--space-sm); }
+.facts a { color: var(--color-ink); text-decoration-thickness: 2px; text-underline-offset: 5px; border-radius: 4px; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+.facts a:hover { text-decoration-color: var(--color-white); text-decoration-thickness: 3px; }
+.facts svg { width: 1.15em; height: 1.15em; flex: none; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-md) var(--space-lg); position: relative; z-index: var(--z-raised); }
+.home-hero .actions { margin-top: clamp(var(--space-md), 2.8vh, var(--space-xl)); }
+.home-hero .btn { min-height: clamp(54px, 8svh, 72px); padding-inline: clamp(var(--space-lg), 3vw, 44px); font-size: clamp(1.1rem, min(1.65vw, 2.8vh), 1.55rem); gap: var(--space-sm); }
+.home-hero .btn svg { width: 1.05em; height: 1.05em; }
 
-.cow { position: absolute; z-index: 3; left: 58%; bottom: 3%; height: min(70%, 640px); aspect-ratio: 596 / 1232; margin: 0; }
+.field { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: var(--hills-h); }
+.field__hills { position: absolute; inset: 0; width: 100%; height: 100%; }
+.field__hills .back { fill: var(--color-grass); stroke: var(--color-ink); stroke-width: 3; }
+.field__hills .front { fill: var(--color-grass-2); stroke: var(--color-ink); stroke-width: 3; }
+.tuft { position: absolute; width: 26px; height: 16px; fill: none; stroke: var(--color-ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.cow { position: absolute; z-index: 3; left: 59.2%; bottom: 4.8%; height: min(67%, 720px); aspect-ratio: 596 / 1232; margin: 0; }
 .cow img { width: 100%; height: 100%; object-fit: contain; }
-.thought { position: absolute; left: 80%; top: -16%; width: 115%; height: auto; }
+.thought { position: absolute; left: 72%; top: -16%; width: 103%; height: auto; }
 .thought .bubble-cone { fill: var(--color-cone); stroke: var(--color-ink); stroke-width: 2.5; stroke-linejoin: round; }
 .thought .waffle { stroke: var(--color-cone-2); stroke-width: 1.6; fill: none; }
 .thought .scoop-pink { fill: var(--color-pink); stroke: var(--color-ink); stroke-width: 2.5; }
@@ -181,13 +193,15 @@ body { background: var(--color-paper); color: var(--color-ink-2); }
 @media (max-width: 70rem) {
   .flv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cow { left: 62%; height: min(58%, 520px); }
-  .thought { width: 90%; left: 70%; }
+  .thought { width: 90%; left: 66%; }
+  .facts li { flex-basis: 100%; }
 }
 @media (max-width: 48rem) {
   .site-head__row { flex-direction: column; align-items: center; }
   .nav { justify-content: center; padding-top: 0; }
   .home-hero__copy { text-align: left; }
   .cow { position: relative; left: auto; bottom: auto; height: 340px; margin: var(--space-lg) auto 0; }
+  .home-hero { padding-bottom: var(--hills-h); }
   .thought { left: 70%; width: 90%; }
   .filters__rule { display: none; }
   .flv-list, .values__grid, .shop { grid-template-columns: minmax(0, 1fr); }
