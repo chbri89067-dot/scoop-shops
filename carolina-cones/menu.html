@@ -106,14 +106,14 @@
       </ul>
 
       <div class="helpbar">
-        <a class="helpbar__link" href="#whole-menu" data-nojs>
+        <button type="button" data-dialog="dlg-flavors" data-nojs>
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg>
           Looking for a particular flavor?
-        </a>
+        </button>
         <form class="helpbar__search" role="search" aria-label="Search the menu" data-search hidden>
           <label class="visually-hidden" for="q">Search the menu</label>
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg>
-          <input type="search" id="q" name="q" placeholder="Looking for a particular flavor?" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="whole-menu">
+          <input type="search" id="q" name="q" placeholder="Looking for a particular flavor?" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="finder">
         </form>
         <span class="helpbar__rule" aria-hidden="true"></span>
         <button type="button" data-dialog="dlg-allergens">
@@ -121,148 +121,11 @@
           Dietary &amp; allergen information
         </button>
       </div>
-
-      <section class="whole-menu" id="whole-menu" aria-labelledby="whole-menu-title">
-        <h2 id="whole-menu-title">Everything we serve</h2>
-        <div class="whole-menu__cols">
-        <section class="menu-group" data-group aria-labelledby="g-flavors">
-          <h3 id="g-flavors">Flavors in the case</h3>
-          <p class="menu-group__note">A few you might find. The lineup changes through the season.</p>
-          <ul class="items items--compact">
-            <li data-item>Strawberry</li>
-            <li data-item>Peach</li>
-            <li data-item>Chocolate</li>
-            <li data-item>Cookies and cream</li>
-            <li data-item>Black cherry</li>
-            <li data-item>Birthday cake</li>
-            <li data-item>Butter pecan</li>
-            <li data-item>Vanilla</li>
-          </ul>
-        </section>
-        <section class="menu-group" data-group aria-labelledby="g-cones">
-          <h3 id="g-cones">Cones</h3>
-          <ul class="items items--compact">
-            <li data-item>Cake cone</li>
-            <li data-item>Sugar cone</li>
-            <li data-item>Waffle cone</li>
-            <li data-item>Chocolate-covered cone</li>
-            <li data-item>Sprinkle-covered cone</li>
-            <li data-item>Nut-covered cone</li>
-          </ul>
-        </section>
-        <section class="menu-group" data-group aria-labelledby="g-cups">
-          <h3 id="g-cups">Cups and take-home sizes</h3>
-          <ul class="items items--compact">
-            <li data-item>Kids cup</li>
-            <li data-item>Small cup</li>
-            <li data-item>Large cup</li>
-            <li data-item>Extra large cup</li>
-            <li data-item>Pints</li>
-            <li data-item>Quarts</li>
-            <li data-item>Half gallons</li>
-            <li data-item>Three gallons</li>
-          </ul>
-        </section>
-        <section class="menu-group" data-group aria-labelledby="g-sundaes">
-          <h3 id="g-sundaes">Sundaes</h3>
-          <p class="menu-group__note">Pick your sauce.</p>
-          <ul class="items items--compact">
-            <li data-item>Hot fudge</li>
-            <li data-item>Strawberry</li>
-            <li data-item>Pineapple</li>
-            <li data-item>Butterscotch</li>
-            <li data-item>Caramel</li>
-            <li data-item>Chocolate syrup</li>
-          </ul>
-        </section>
-        <section class="menu-group" data-group aria-labelledby="g-boats">
-          <h3 id="g-boats">Boats</h3>
-          <ul class="items items--compact">
-            <li data-item>Banana boat</li>
-            <li data-item>Oreo boat</li>
-            <li data-item>Reese’s boat</li>
-            <li data-item>Brownie boat</li>
-          </ul>
-        </section>
-        <section class="menu-group" data-group aria-labelledby="g-shakes">
-          <h3 id="g-shakes">Shakes, floats and soft serve</h3>
-          <ul class="items">
-            <li data-item><b>Milkshakes</b> <span>Made with any flavor in the case.</span></li>
-            <li data-item><b>Soda floats</b> <span>Your soda, your scoop.</span></li>
-            <li data-item><b>Soft serve</b> <span>Swirl in vanilla, chocolate, strawberry, butter pecan, cotton candy, bubble gum, orange creamsicle or birthday cake.</span></li>
-            <li data-item data-also="blizzard"><b>Razzles</b> <span>Soft serve blended with two toppings.</span></li>
-            <li data-item><b>Ice cream flight</b> <span>Pick any four flavors.</span></li>
-            <li data-item><b>IttiBitz ice cream dots</b> <span>Cotton candy or cookies ’n cream.</span></li>
-          </ul>
-        </section>
-        </div>
-        <section class="menu-group menu-group--wide" data-group aria-labelledby="g-xtreme">
-          <h3 id="g-xtreme">X-TREME Boats</h3>
-          <p class="menu-group__note">Three scoops in a boat, piled high. Swap in any flavor from the case.</p>
-          <ul class="items">
-            <li data-item><b>Twix</b> <span>Rich &amp; Famous ice cream, chocolate syrup, graham crackers, chocolate flakes, caramel syrup, whipped icing and a Twix ice cream bar.</span></li>
-            <li data-item><b>Snickers</b> <span>Chocolate peanut butter ice cream, chocolate and caramel syrups, crushed peanuts, whipped icing and a Snickers ice cream bar.</span></li>
-            <li data-item><b>Mint Chocolate Chip</b> <span>Mint chocolate chip ice cream, chocolate syrup, Andes mints, mint Oreos, chocolate bars, whipped icing and mint sprinkles.</span></li>
-            <li data-item><b>Coconut Almond Joy</b> <span>Coconut almond joy ice cream, chocolate syrup, coconut flakes, chocolate chips, whipped icing and Almond Joys on top.</span></li>
-            <li data-item><b>Strawberry Cheesecake</b> <span>Strawberry cheesecake ice cream, chocolate syrup, graham crackers, strawberry topping, whipped icing and a whole piece of cheesecake.</span></li>
-            <li data-item><b>S’more</b> <span>Brownie s’more ice cream, chocolate syrup, graham crackers, chocolate flakes, whipped icing, Moon Pies and a Cow Tail.</span></li>
-            <li data-item><b>Chocolate Chip Cookie</b> <span>Cookie dough ice cream, chocolate syrup, an Oreo, chocolate chips, whipped icing and an ice-cream-filled chocolate chip cookie.</span></li>
-            <li data-item><b>Caramel Brownie Pretzel</b> <span>Salty caramel pretzel ice cream, chocolate syrup, chocolate flakes, caramel drizzle, whipped icing, a brownie and chocolate pretzels.</span></li>
-            <li data-item><b>Kids</b> <span>Vanilla ice cream, Oreos, chocolate syrup, rainbow sprinkles, unicorn chocolate, whipped icing and strawberry drizzle.</span></li>
-          </ul>
-        </section>
-        <div class="whole-menu__cols">
-        <section class="menu-group" data-group aria-labelledby="g-toppings">
-          <h3 id="g-toppings">Toppings</h3>
-          <ul class="items items--compact">
-            <li data-item>Chocolate chips</li>
-            <li data-item>Chocolate éclair crunch</li>
-            <li data-item>Chopped Butterfinger</li>
-            <li data-item>Cookie dough crunch</li>
-            <li data-item>Crushed cotton candy</li>
-            <li data-item>Crushed Oreos</li>
-            <li data-item>M&amp;M pieces</li>
-            <li data-item>Mini peanut butter cups</li>
-            <li data-item>Mint chocolate crunch</li>
-            <li data-item>Reese’s Pieces</li>
-            <li data-item>S’mores clusters</li>
-            <li data-item>Strawberry shortcake crunch</li>
-            <li data-item>Pecan pieces</li>
-            <li data-item>Rainbow sprinkles</li>
-            <li data-item>Chocolate sprinkles</li>
-          </ul>
-        </section>
-        <section class="menu-group" data-group aria-labelledby="g-donuts">
-          <h3 id="g-donuts">Mini donuts</h3>
-          <ul class="items">
-            <li data-item data-also="doughnut"><b>Cinnamon and sugar</b> <span>In bags of six or ten.</span></li>
-            <li data-item data-also="doughnut"><b>Six mini donuts, your way</b> <span>Vanilla or chocolate glaze, rainbow or chocolate sprinkles, chocolate chips, peanuts or Reese’s Pieces.</span></li>
-          </ul>
-        </section>
-        <section class="menu-group" data-group aria-labelledby="g-drinks">
-          <h3 id="g-drinks">Drinks</h3>
-          <ul class="items items--compact">
-            <li data-item>Cheerwine</li>
-            <li data-item>Root beer</li>
-            <li data-item>Coke</li>
-            <li data-item>Diet Coke</li>
-            <li data-item>Mountain Dew</li>
-            <li data-item>Orange soda</li>
-            <li data-item>Starbucks coffee</li>
-            <li data-item>Gatorade</li>
-            <li data-item>Bottled water</li>
-          </ul>
-        </section>
-        <section class="menu-group" data-group aria-labelledby="g-dogs">
-          <h3 id="g-dogs">For your dog</h3>
-          <ul class="items">
-            <li data-item data-also="puppy pup"><b>Doggie ice cream dish</b> <span>Vanilla ice cream or whipped cream with two doggie bones.</span></li>
-          </ul>
-        </section>
-        </div>
-        <p class="whole-menu__empty" data-empty hidden><span data-empty-text>Nothing on the menu board matches that.</span> The case changes through the season, so <a href="tel:+17048928190">call (704) 892-8190</a> and we’ll check for you.</p>
-        <p class="visually-hidden" role="status" data-status></p>
-      </section>
+      <div class="finder" id="finder" data-results hidden>
+        <ul class="finder__list" data-list></ul>
+        <p class="finder__empty" data-empty hidden><span data-empty-text></span> The case changes through the season, so <a href="tel:+17048928190">call (704) 892-8190</a> and we’ll check for you.</p>
+      </div>
+      <p class="visually-hidden" role="status" data-status></p>
     </div>
   </main>
 

@@ -1,21 +1,20 @@
-// Menu page search: type a flavor or treat and the "Everything we serve" list narrows to match.
-// Without script the whole list stays visible and the help bar links down to it, so nothing is lost.
+// Menu page search: type a flavor or treat and the matches from this page show right under the box,
+// the flavors in the case and the prices on the three cards. Without script the page is unchanged.
 (() => {
   const form = document.querySelector('[data-search]');
-  const menu = document.getElementById('whole-menu');
-  if (!form || !menu) return;
+  const results = document.querySelector('[data-results]');
+  if (!form || !results) return;
 
   const input = form.querySelector('input');
   const helpbar = form.closest('.helpbar');
-  const empty = menu.querySelector('[data-empty]');
-  const emptyText = menu.querySelector('[data-empty-text]');
-  const status = menu.querySelector('[data-status]');
-  const groups = [...menu.querySelectorAll('[data-group]')];
-  const defaultEmpty = emptyText.textContent;
+  const list = results.querySelector('[data-list]');
+  const empty = results.querySelector('[data-empty]');
+  const emptyText = results.querySelector('[data-empty-text]');
+  const status = document.querySelector('[data-status]');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Lower case, no accents, "&" read as "and", apostrophes dropped ("s'more" is "smore"),
-  // and every other mark turned into a space, so "Cookie-Dough" reads as "cookie dough".
+  // Lower case, no accents, "&" read as "and", apostrophes dropped ("kid's" is "kids"),
+  // and every other mark turned into a space.
   const clean = (text) => text
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
@@ -25,7 +24,7 @@
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 
-  // A word also matches without its plural ending: "cherries" finds "cherry", "donuts" finds "donut".
+  // A word also matches without its plural ending: "cherries" finds "cherry", "sundae" finds "sundaes".
   const variants = (word) => {
     const forms = [word];
     if (word.length > 4 && word.endsWith('ies')) forms.push(`${word.slice(0, -3)}y`);
@@ -34,52 +33,69 @@
     return forms;
   };
 
-  // A typed word is found inside one word of the item ("berry" finds "strawberry").
-  // A long run with no spaces ("hotfudge") is also checked against the words run together.
-  const found = (text, w) => text.words.includes(w) || (w.length >= 8 && text.joined.includes(w));
-
-  // Each item is searched by its own words, any extra words it carries, and its group's heading.
-  const textOf = new Map();
-  groups.forEach((group) => {
-    const heading = group.querySelector('h3')?.textContent ?? '';
-    group.querySelectorAll('[data-item]').forEach((li) => {
-      const words = clean(`${li.textContent} ${li.dataset.also ?? ''} ${heading}`);
-      textOf.set(li, { words, joined: words.replace(/ /g, '') });
+  // What there is to find, read straight from the page: the flavors listed in the
+  // "Choose a flavor" sheet, then every priced line on the three menu cards.
+  const entries = [];
+  document.querySelectorAll('#dlg-flavors .cols li').forEach((li) => {
+    entries.push({ name: li.textContent.trim(), note: 'Flavor in the case', price: '', extra: 'ice cream scoop' });
+  });
+  document.querySelectorAll('.menu-card').forEach((card) => {
+    const cardName = card.querySelector('h2')?.textContent.trim() ?? '';
+    card.querySelectorAll('.prices div').forEach((row) => {
+      entries.push({
+        name: row.querySelector('dt')?.textContent.trim() ?? '',
+        note: cardName,
+        price: row.querySelector('dd')?.textContent.replace(/\s+/g, ' ').trim() ?? '',
+        extra: '',
+      });
     });
   });
 
-  let ready = false; // the first render is silent; later ones announce the count
-  let lifted = false; // the help bar moves up once per search, so the results show below it
-  const lowDown = () => helpbar.getBoundingClientRect().top > window.innerHeight * 0.35;
+  // One list item per entry, built once; a search only shows or hides them.
+  const items = entries.map((entry) => {
+    const li = document.createElement('li');
+    const label = document.createElement('div');
+    const name = document.createElement('b');
+    const note = document.createElement('small');
+    name.textContent = entry.name;
+    note.textContent = entry.note;
+    label.append(name, note);
+    li.append(label);
+    if (entry.price) {
+      const price = document.createElement('strong');
+      price.textContent = entry.price;
+      li.append(price);
+    }
+    li.hidden = true;
+    list.append(li);
+    return { li, words: clean(`${entry.name} ${entry.note} ${entry.extra}`) };
+  });
+
+  let lifted = false; // the help bar moves up once per search, so the matches show below it
+  const lowDown = () => helpbar && helpbar.getBoundingClientRect().top > window.innerHeight * 0.35;
 
   const render = () => {
     const query = input.value.trim();
     const words = clean(query).split(' ').filter(Boolean);
     let shown = 0;
 
-    groups.forEach((group) => {
-      let shownHere = 0;
-      group.querySelectorAll('[data-item]').forEach((li) => {
-        const text = textOf.get(li);
-        const match = words.every((word) => variants(word).some((w) => found(text, w)));
-        li.hidden = !match;
-        if (match) shownHere += 1;
-      });
-      group.hidden = shownHere === 0;
-      shown += shownHere;
+    items.forEach(({ li, words: text }) => {
+      const match = words.length > 0 && words.every((word) => variants(word).some((w) => text.includes(w)));
+      li.hidden = !match;
+      if (match) shown += 1;
     });
 
-    empty.hidden = shown > 0;
-    emptyText.textContent = query
-      ? `Nothing on the menu board matches “${query}”.`
-      : defaultEmpty;
-    if (status && ready) {
-      status.textContent = shown === 1 ? '1 item on the menu shown' : `${shown} items on the menu shown`;
+    results.hidden = !query;
+    list.hidden = shown === 0;
+    empty.hidden = !query || shown > 0;
+    emptyText.textContent = `Nothing on our menu matches “${query}”.`;
+    if (status) {
+      status.textContent = !query ? '' : shown === 1 ? '1 match' : `${shown} matches`;
     }
 
     if (!query) {
       lifted = false;
-    } else if (!lifted && helpbar && lowDown()) {
+    } else if (!lifted && lowDown()) {
       lifted = true;
       helpbar.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
       // If the smooth scroll was cut short (some browsers stop it while typing), finish it at once.
@@ -120,8 +136,7 @@
     tuck();
   }
 
+  // With script running, the search box takes the place of the plain "Looking for a flavor?" button.
   document.querySelectorAll('[data-nojs]').forEach((el) => { el.hidden = true; });
   form.hidden = false;
-  render();
-  ready = true;
 })();
