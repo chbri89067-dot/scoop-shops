@@ -42,7 +42,14 @@
     <div class="container flv-head">
       <h1>Our Flavours</h1>
       <p class="lead">Scoops, pints, sundaes, shakes and more from our Main Street shop.</p>
-      <form class="filters" aria-label="Filter the menu" data-filters>
+      <form class="filters" role="search" aria-label="Search and filter the menu" data-filters>
+        <div class="search" data-search hidden>
+          <label class="visually-hidden" for="q">Search the menu</label>
+          <span class="search__field">
+            <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15.5 15.5L21 21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <input type="search" id="q" name="q" placeholder="Search for a flavour, like cookie dough" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          </span>
+        </div>
         <label class="select">
           <span class="visually-hidden">Menu section</span>
           <select id="section" name="section">
@@ -90,11 +97,10 @@
       <div class="menu-group" data-group>
         <h3 class="visually-hidden">Scoop shop favourites</h3>
         <ul class="flv-grid">
-          <li class="flv-card" data-family="fruit chocolate" data-nondairy="no">
-            <div class="flv-card__new" aria-hidden="true"><span>New!</span></div>
-            <h4>Razz Up!</h4>
-            <span class="tag tag--new">New</span>
-            <p>Black raspberry ice cream with raspberry swirls and crackling fudge chunks.</p>
+          <li class="flv-card" data-family="cookie caramel" data-nondairy="no">
+            <img src="img/scoop-caramel-chip-cookie-dough.webp" width="384" height="300" alt="A scoop of Caramel Chip Cookie Dough ice cream">
+            <h4>Caramel Chip Cookie Dough</h4>
+            <p>Caramel ice cream with chunks of cookie dough.</p>
           </li>
           <li class="flv-card" data-family="chocolate" data-nondairy="no">
             <img src="img/scoop-chocolate-fudge-brownie.webp" width="384" height="300" alt="A scoop of Chocolate Fudge Brownie ice cream">
@@ -192,6 +198,11 @@
           <li data-family="chocolate caramel" data-nondairy="no">
             <h4>Phish Food</h4>
             <p>Chocolate with marshmallow and caramel swirls and fudge fish.</p>
+          </li>
+          <li data-family="fruit chocolate" data-nondairy="no">
+            <h4>Razz Up!</h4>
+            <span class="tag tag--new">New</span>
+            <p>Black raspberry with raspberry swirls and crackling fudge chunks.</p>
           </li>
           <li data-family="caramel" data-nondairy="no">
             <h4>Salted Caramel Blondie</h4>
@@ -556,6 +567,7 @@
     </div>
 
     <p class="flv-empty" data-empty hidden>Nothing on the menu matches those choices. Pick “Whole menu” and “All flavours”, or untick “Non-Dairy Only”, to see more.</p>
+    <p class="visually-hidden" role="status" data-status></p>
   </main>
 
   <footer class="site-foot">
@@ -563,7 +575,6 @@
       <div class="site-foot__info">
         <a href="https://www.google.com/maps/search/?api=1&amp;query=202+S+Main+St+Davidson+NC+28036">202 S Main St, Davidson, NC 28036</a>
         <a href="tel:+17048920604">(704) 892-0604</a>
-        <a href="../index.html">Pick another shop</a>
       </div>
       <p class="site-foot__note">A design concept for the Davidson scoop shop, not an official Ben &amp; Jerry’s website. Ask at the counter for ingredient and allergen details.</p>
     </div>

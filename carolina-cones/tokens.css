@@ -34,6 +34,7 @@
   --font-body: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: "Allura", cursive;
 
+  --logo-w: clamp(250px, 24vw, 350px); /* the arched wordmark lockup in the header */
   --radius-card: 22px; --radius-photo: 10px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.015em;
   --display-weight: 800;
