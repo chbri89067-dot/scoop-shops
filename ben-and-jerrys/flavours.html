@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Our Flavours | Ben &amp; Jerry’s Davidson, NC</title>
-  <meta name="description" content="Classics, new favourites and non-dairy flavours at Ben & Jerry’s on Main Street in Davidson.">
+  <title>Our Flavours and Menu | Ben &amp; Jerry’s Davidson, NC</title>
+  <meta name="description" content="The Davidson scoop shop menu: flavours by the scoop, non-dairy oat milk flavours, pints, sundaes, shakes, bars and doggie desserts.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caprasimo&family=Nunito:wght@400;700;800&display=swap">
@@ -41,14 +41,20 @@
 
     <div class="container flv-head">
       <h1>Our Flavours</h1>
-      <p class="lead">Scoop into our classics, new favourites, and non-dairy delights.</p>
-      <form class="filters" aria-label="Filter flavours" data-filters>
+      <p class="lead">Scoops, pints, sundaes, shakes and more from our Main Street shop.</p>
+      <form class="filters" aria-label="Filter the menu" data-filters>
         <label class="select">
-          <span class="visually-hidden">How you want it</span>
-          <select id="serving" name="serving">
-            <option value="cup">Cups &amp; Cones</option>
-            <option value="shake">Shakes</option>
-            <option value="sundae">Sundaes</option>
+          <span class="visually-hidden">Menu section</span>
+          <select id="section" name="section">
+            <option value="all">Whole menu</option>
+            <option value="scoops">Flavours by the scoop</option>
+            <option value="pints">Pints</option>
+            <option value="sundaes">Sundaes</option>
+            <option value="shakes">Shakes</option>
+            <option value="slushes">Sorbet slushes</option>
+            <option value="bars">Ice cream bars</option>
+            <option value="dough">Dough chunks</option>
+            <option value="doggie">Doggie desserts</option>
           </select>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </label>
@@ -56,11 +62,12 @@
         <label class="select">
           <span class="visually-hidden">Flavour family</span>
           <select id="family" name="family">
-            <option value="all">All Flavours</option>
+            <option value="all">All flavours</option>
             <option value="chocolate">Chocolate</option>
-            <option value="cookie">Cookie Dough</option>
+            <option value="cookie">Cookies &amp; dough</option>
             <option value="fruit">Fruity</option>
-            <option value="caramel">Caramel &amp; Nutty</option>
+            <option value="caramel">Caramel &amp; nutty</option>
+            <option value="coffee">Coffee</option>
           </select>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </label>
@@ -76,79 +83,479 @@
   </div>
 
   <main id="main" class="flv container">
-    <p class="flv__serving" data-serving-note aria-live="polite">Every flavour below comes by the scoop, in a cup or a cone.</p>
+    <p class="flv__serving">The case changes often, so ask at the counter what’s scooping today.</p>
 
-    <h2 class="visually-hidden">Scoop shop favourites</h2>
-    <ul class="flv-grid" data-flavours>
-      <li class="flv-card" data-family="chocolate" data-nondairy="no">
-        <img src="img/scoop-chocolate-fudge-brownie.webp" width="384" height="300" alt="A scoop of Chocolate Fudge Brownie ice cream">
-        <h3>Chocolate Fudge Brownie</h3>
-        <p>Chocolate ice cream with fudge brownies.</p>
-      </li>
-      <li class="flv-card" data-family="cookie" data-nondairy="no">
-        <img src="img/scoop-chocolate-chip-cookie-dough.webp" width="384" height="300" alt="A scoop of Chocolate Chip Cookie Dough ice cream">
-        <h3>Chocolate Chip Cookie Dough</h3>
-        <p>Vanilla ice cream with chunks of cookie dough.</p>
-      </li>
-      <li class="flv-card" data-family="fruit" data-nondairy="no">
-        <img src="img/scoop-cherry-garcia.webp" width="384" height="300" alt="A scoop of Cherry Garcia ice cream">
-        <h3>Cherry Garcia</h3>
-        <p>Cherry ice cream with cherries and fudge flakes.</p>
-      </li>
-      <li class="flv-card" data-family="cookie caramel" data-nondairy="no">
-        <img src="img/scoop-caramel-chip-cookie-dough.webp" width="384" height="300" alt="A scoop of Caramel Chip Cookie Dough ice cream">
-        <h3>Caramel Chip Cookie Dough</h3>
-        <p>Caramel ice cream with chunks of cookie dough.</p>
-      </li>
-    </ul>
+    <section class="menu-sec" id="scoops" data-section="scoops" aria-labelledby="h-scoops">
+      <h2 id="h-scoops">Flavours by the scoop</h2>
+      <div class="menu-group" data-group>
+        <h3 class="visually-hidden">Scoop shop favourites</h3>
+        <ul class="flv-grid">
+          <li class="flv-card" data-family="fruit chocolate" data-nondairy="no">
+            <div class="flv-card__new" aria-hidden="true"><span>New!</span></div>
+            <h4>Razz Up!</h4>
+            <span class="tag tag--new">New</span>
+            <p>Black raspberry ice cream with raspberry swirls and crackling fudge chunks.</p>
+          </li>
+          <li class="flv-card" data-family="chocolate" data-nondairy="no">
+            <img src="img/scoop-chocolate-fudge-brownie.webp" width="384" height="300" alt="A scoop of Chocolate Fudge Brownie ice cream">
+            <h4>Chocolate Fudge Brownie</h4>
+            <p>Chocolate ice cream with fudge brownies.</p>
+          </li>
+          <li class="flv-card" data-family="cookie" data-nondairy="no">
+            <img src="img/scoop-chocolate-chip-cookie-dough.webp" width="384" height="300" alt="A scoop of Chocolate Chip Cookie Dough ice cream">
+            <h4>Chocolate Chip Cookie Dough</h4>
+            <p>Vanilla ice cream with gobs of chocolate chip cookie dough.</p>
+          </li>
+          <li class="flv-card" data-family="fruit chocolate" data-nondairy="no">
+            <img src="img/scoop-cherry-garcia.webp" width="384" height="300" alt="A scoop of Cherry Garcia ice cream">
+            <h4>Cherry Garcia</h4>
+            <p>Cherry ice cream with cherries and fudge flakes.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="menu-group" data-group>
+        <h3>Non-dairy, made with oat milk</h3>
+        <ul class="flv-list">
+          <li data-family="cookie" data-nondairy="yes">
+            <h4>Chocolate Chip Cookie Dough</h4>
+            <span class="tag">Non-dairy</span>
+            <p>Vanilla with gobs of chocolate chip cookie dough and fudge flakes.</p>
+          </li>
+          <li data-family="fruit" data-nondairy="yes">
+            <h4>Key Lime Pie</h4>
+            <span class="tag">Non-dairy</span>
+            <p>Key lime with thick graham cracker swirls.</p>
+          </li>
+          <li data-family="coffee chocolate caramel" data-nondairy="yes">
+            <h4>Mochaccino Chip</h4>
+            <span class="tag">Non-dairy</span>
+            <p>Chocolate coffee with caramel swirls and fudge flakes.</p>
+          </li>
+          <li data-family="fruit" data-nondairy="yes">
+            <h4>Strawberry Swirl</h4>
+            <span class="tag">Non-dairy</span>
+            <p>Strawberry with strawberry swirls.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="menu-group" data-group>
+        <h3>More original ice cream</h3>
+        <ul class="flv-list">
+          <li data-family="caramel" data-nondairy="no">
+            <h4>Americone Dream</h4>
+            <p>Vanilla with fudge-covered waffle cone pieces and a caramel swirl.</p>
+          </li>
+          <li data-family="caramel" data-nondairy="no">
+            <h4>Butter Pecan</h4>
+            <p>Rich buttery ice cream with roasted pecans.</p>
+          </li>
+          <li data-family="chocolate" data-nondairy="no">
+            <h4>Chocolate</h4>
+            <p>Plain, proper chocolate ice cream.</p>
+          </li>
+          <li data-family="chocolate caramel" data-nondairy="no">
+            <h4>Chocolate PB Chunk</h4>
+            <p>Chocolate peanut butter with peanut butter swirls and fudge flakes.</p>
+          </li>
+          <li data-family="fruit chocolate caramel" data-nondairy="no">
+            <h4>Chunky Monkey</h4>
+            <p>Banana with fudge chunks and walnuts.</p>
+          </li>
+          <li data-family="coffee chocolate" data-nondairy="no">
+            <h4>Coffee, Coffee BuzzBuzzBuzz</h4>
+            <p>Coffee with espresso bean fudge chunks.</p>
+          </li>
+          <li data-family="chocolate cookie" data-nondairy="no">
+            <h4>Half Baked</h4>
+            <p>Chocolate and vanilla with cookie dough and fudge brownies.</p>
+          </li>
+          <li data-family="coffee caramel" data-nondairy="no">
+            <h4>Honey Graham Latte</h4>
+            <p>Caramel coffee with honey graham and crunchy cinnamon swirls.</p>
+          </li>
+          <li data-family="fruit" data-nondairy="no">
+            <h4>Mango</h4>
+            <p>Mango swirled with sweet cream.</p>
+          </li>
+          <li data-family="cookie" data-nondairy="no">
+            <h4>Marshmallow Sky</h4>
+            <p>Marshmallow with marshmallow swirls and two kinds of chocolate chip cookie dough.</p>
+          </li>
+          <li data-family="cookie" data-nondairy="no">
+            <h4>Milk &amp; Cookies</h4>
+            <p>Vanilla with a chocolate cookie swirl and two kinds of chocolate chip cookies.</p>
+          </li>
+          <li data-family="chocolate" data-nondairy="no">
+            <h4>Mint Chocolate Chunk</h4>
+            <p>Mint with fudge chunks.</p>
+          </li>
+          <li data-family="chocolate caramel" data-nondairy="no">
+            <h4>Phish Food</h4>
+            <p>Chocolate with marshmallow and caramel swirls and fudge fish.</p>
+          </li>
+          <li data-family="caramel" data-nondairy="no">
+            <h4>Salted Caramel Blondie</h4>
+            <p>Sweet cream with blondies and a salted caramel swirl.</p>
+          </li>
+          <li data-family="fruit" data-nondairy="no">
+            <h4>Strawberry</h4>
+            <p>Strawberry with chunks of strawberries.</p>
+          </li>
+          <li data-family="fruit" data-nondairy="no">
+            <h4>Strawberry Cheesecake</h4>
+            <p>Strawberry cheesecake with strawberries and a thick graham cracker swirl.</p>
+          </li>
+          <li data-family="cookie" data-nondairy="no">
+            <h4>Sweet Cream &amp; Cookies</h4>
+            <p>Sweet cream with chocolate sandwich cookies.</p>
+          </li>
+          <li data-family="cookie chocolate caramel" data-nondairy="no">
+            <h4>The Tonight Dough</h4>
+            <p>Caramel and chocolate with cookie swirls, chocolate chip and peanut butter cookie dough.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Vanilla</h4>
+            <p>Classic vanilla ice cream.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="menu-group" data-group>
+        <h3>Sorbet</h3>
+        <ul class="flv-list">
+          <li data-family="fruit" data-nondairy="no">
+            <h4>Berry Berry Extraordinary</h4>
+            <p>Blueberry and raspberry sorbets swirled together.</p>
+          </li>
+          <li data-family="fruit" data-nondairy="no">
+            <h4>Lemonade</h4>
+            <p>Lemon sorbet.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-    <div class="flv-more" id="more-flavours" data-more>
-      <h2>More flavours in the case</h2>
-      <ul class="flv-list" data-flavours>
-        <li data-family="chocolate cookie" data-nondairy="no">
-          <h3>Half Baked</h3>
-          <p>Chocolate and vanilla ice creams with gobs of cookie dough and fudge brownies.</p>
-        </li>
-        <li data-family="chocolate caramel" data-nondairy="no">
-          <h3>Phish Food</h3>
-          <p>Chocolate ice cream with marshmallow and caramel swirls and fudge fish.</p>
-        </li>
-        <li data-family="fruit caramel" data-nondairy="no">
-          <h3>Chunky Monkey</h3>
-          <p>Banana ice cream with fudge chunks and walnuts.</p>
-        </li>
-        <li data-family="caramel" data-nondairy="no">
-          <h3>Americone Dream</h3>
-          <p>Vanilla ice cream with fudge-covered waffle cone pieces and a caramel swirl.</p>
-        </li>
-        <li data-family="fruit" data-nondairy="no">
-          <h3>Strawberry Cheesecake</h3>
-          <p>Strawberry cheesecake ice cream with strawberries and a graham cracker swirl.</p>
-        </li>
-        <li data-family="cookie chocolate caramel" data-nondairy="no">
-          <h3>Tonight Dough</h3>
-          <p>Caramel and chocolate ice creams with chocolate cookie swirls and gobs of cookie dough.</p>
-        </li>
-        <li data-family="chocolate" data-nondairy="yes">
-          <h3>Non-Dairy Chocolate Fudge Brownie</h3>
-          <span class="tag">Non-dairy</span>
-          <p>Chocolate non-dairy frozen dessert with fudge brownies.</p>
-        </li>
-        <li data-family="cookie" data-nondairy="yes">
-          <h3>Non-Dairy Chocolate Chip Cookie Dough</h3>
-          <span class="tag">Non-dairy</span>
-          <p>Vanilla non-dairy frozen dessert with gobs of chocolate chip cookie dough.</p>
-        </li>
-      </ul>
+    <section class="menu-sec" id="pints" data-section="pints" aria-labelledby="h-pints">
+      <h2 id="h-pints">Pints to take home</h2>
+      <div class="menu-group" data-group>
+        <h3>Non-dairy, made with oat milk</h3>
+        <ul class="flv-list">
+          <li data-family="cookie" data-nondairy="yes">
+            <h4>“Milk” &amp; Cookies</h4>
+            <span class="tag">Non-dairy</span>
+            <p>Vanilla with chocolate chip cookies, sandwich cookies and cookie swirls.</p>
+          </li>
+          <li data-family="fruit chocolate" data-nondairy="yes">
+            <h4>Cherry Garcia</h4>
+            <span class="tag">Non-dairy</span>
+            <p>Cherry with cherries and fudge flakes.</p>
+          </li>
+          <li data-family="cookie" data-nondairy="yes">
+            <h4>Chocolate Chip Cookie Dough</h4>
+            <span class="tag">Non-dairy</span>
+            <p>Vanilla with gobs of cookie dough and fudge flakes.</p>
+          </li>
+          <li data-family="chocolate" data-nondairy="yes">
+            <h4>Chocolate Fudge Brownie</h4>
+            <span class="tag">Non-dairy</span>
+            <p>Chocolate with fudge brownies.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="menu-group" data-group>
+        <h3>Original ice cream</h3>
+        <ul class="flv-list">
+          <li data-family="caramel" data-nondairy="no">
+            <h4>Americone Dream</h4>
+            <p>Vanilla with fudge-covered waffle cone pieces and a caramel swirl.</p>
+          </li>
+          <li data-family="fruit chocolate" data-nondairy="no">
+            <h4>Cherry Garcia</h4>
+            <p>Cherry with cherries and fudge flakes.</p>
+          </li>
+          <li data-family="cookie" data-nondairy="no">
+            <h4>Chocolate Chip Cookie Dough</h4>
+            <p>Vanilla with gobs of chocolate chip cookie dough.</p>
+          </li>
+          <li data-family="chocolate" data-nondairy="no">
+            <h4>Chocolate Fudge Brownie</h4>
+            <p>Chocolate with fudge brownies.</p>
+          </li>
+          <li data-family="chocolate cookie" data-nondairy="no">
+            <h4>Chocolate Therapy</h4>
+            <p>Chocolate with chocolate cookies and chocolate pudding swirls.</p>
+          </li>
+          <li data-family="caramel chocolate" data-nondairy="no">
+            <h4>Chubby Hubby</h4>
+            <p>Vanilla malt with fudge-covered peanutty pretzels and fudge and peanut butter swirls.</p>
+          </li>
+          <li data-family="fruit chocolate caramel" data-nondairy="no">
+            <h4>Chunky Monkey</h4>
+            <p>Banana with fudge chunks and walnuts.</p>
+          </li>
+          <li data-family="caramel" data-nondairy="no">
+            <h4>Churray for Churros!</h4>
+            <p>Buttery cinnamon with churro pieces and crunchy cinnamon swirls.</p>
+          </li>
+          <li data-family="coffee caramel" data-nondairy="no">
+            <h4>Coffee Toffee Bar Crunch</h4>
+            <p>Coffee with fudge-covered toffee pieces.</p>
+          </li>
+          <li data-family="coffee chocolate cookie" data-nondairy="no">
+            <h4>Dublin Mudslide</h4>
+            <p>Irish cream with double chocolate chip cookies and coffee fudge swirls.</p>
+          </li>
+          <li data-family="chocolate caramel" data-nondairy="no">
+            <h4>Everything But The…</h4>
+            <p>Chocolate and vanilla with peanut butter cups, toffee, white chocolatey chunks and fudge-covered almonds.</p>
+          </li>
+          <li data-family="chocolate cookie" data-nondairy="no">
+            <h4>Gimme S’more!</h4>
+            <p>Toasted marshmallow with chocolate cookie and graham cracker swirls and fudge flakes.</p>
+          </li>
+          <li data-family="chocolate cookie" data-nondairy="no">
+            <h4>Half Baked</h4>
+            <p>Chocolate and vanilla with cookie dough and fudge brownies.</p>
+          </li>
+          <li data-family="chocolate" data-nondairy="no">
+            <h4>Impretzively Fudged</h4>
+            <p>Chocolate with fudge-covered pretzel pieces and pretzel swirls.</p>
+          </li>
+          <li data-family="caramel cookie" data-nondairy="no">
+            <h4>Lights! Caramel! Action!</h4>
+            <p>Vanilla with salted caramel and graham cracker swirls and cookie dough.</p>
+          </li>
+          <li data-family="cookie" data-nondairy="no">
+            <h4>Milk &amp; Cookies</h4>
+            <p>Vanilla with a chocolate cookie swirl and two kinds of chocolate chip cookies.</p>
+          </li>
+          <li data-family="chocolate cookie" data-nondairy="no">
+            <h4>Mint Chocolate Cookie</h4>
+            <p>Peppermint with chocolate sandwich cookies.</p>
+          </li>
+          <li data-family="chocolate caramel" data-nondairy="no">
+            <h4>New York Super Fudge Chunk</h4>
+            <p>Chocolate with white and dark fudge chunks, pecans, walnuts and fudge-covered almonds.</p>
+          </li>
+          <li data-family="caramel chocolate" data-nondairy="no">
+            <h4>Peanut Butter Cup</h4>
+            <p>Peanut butter with peanut butter cups.</p>
+          </li>
+          <li data-family="chocolate caramel" data-nondairy="no">
+            <h4>Phish Food</h4>
+            <p>Chocolate with marshmallow and caramel swirls and fudge fish.</p>
+          </li>
+          <li data-family="caramel" data-nondairy="no">
+            <h4>Pistachio Pistachio</h4>
+            <p>Pistachio with lightly roasted pistachios.</p>
+          </li>
+          <li data-family="fruit" data-nondairy="no">
+            <h4>Pumpkin Cheesecake</h4>
+            <p>Pumpkin cheesecake with a graham cracker swirl.</p>
+          </li>
+          <li data-family="cookie chocolate caramel" data-nondairy="no">
+            <h4>The Tonight Dough</h4>
+            <p>Caramel and chocolate with cookie swirls, chocolate chip and peanut butter cookie dough.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Vanilla</h4>
+            <p>Classic vanilla ice cream.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="menu-group" data-group>
+        <h3>Topped</h3>
+        <ul class="flv-list">
+          <li data-family="chocolate cookie" data-nondairy="no">
+            <h4>Chocolate Milk &amp; Cookies</h4>
+            <p>Chocolate with cookies and cookie swirls, topped with chocolatey ganache and fudge chips.</p>
+          </li>
+          <li data-family="cookie chocolate" data-nondairy="no">
+            <h4>Dirt Cake</h4>
+            <p>Vanilla pudding with sandwich cookies, topped with ganache and cookie crumble.</p>
+          </li>
+          <li data-family="caramel chocolate" data-nondairy="no">
+            <h4>Salted Caramel Brownie</h4>
+            <p>Vanilla with salted caramel and brownies, topped with caramel cups and ganache.</p>
+          </li>
+          <li data-family="chocolate cookie" data-nondairy="no">
+            <h4>Topped Mint</h4>
+            <p>Mint with cookie swirls and mint cookie balls, topped with ganache and cookies.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="menu-group" data-group>
+        <h3>Core</h3>
+        <ul class="flv-list">
+          <li data-family="chocolate" data-nondairy="no">
+            <h4>Brownie Batter</h4>
+            <p>Chocolate and vanilla with fudge brownies around a brownie batter core.</p>
+          </li>
+          <li data-family="cookie" data-nondairy="no">
+            <h4>Chocolate Chip Cookie Dough</h4>
+            <p>Cookie milk ice cream with fudge chips around a cookie dough core.</p>
+          </li>
+          <li data-family="caramel chocolate" data-nondairy="no">
+            <h4>Karamel Sutra</h4>
+            <p>Chocolate and caramel with fudge chips around a soft caramel core.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="menu-sec menu-sec--plain" id="sundaes" data-section="sundaes" aria-labelledby="h-sundaes">
+      <h2 id="h-sundaes">Sundaes</h2>
+      <div class="menu-group" data-group>
+        <h3 class="visually-hidden">Sundaes</h3>
+        <ul class="flv-list">
+          <li data-family="" data-nondairy="no">
+            <h4>Banana Split</h4>
+            <p>Three scoops on a split banana with hot fudge, caramel, whipped cream and two toppings.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Brownie Special</h4>
+            <p>Brownie chunks under any ice cream, hot fudge, whipped cream and a topping.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Cookie Cookie Sundae</h4>
+            <p>Chocolate chunk cookie pieces under any ice cream, hot fudge, whipped cream and a topping.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Hot Fudge Sundae</h4>
+            <p>Any two flavours with hot fudge, whipped cream and a topping.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Mini-Vermonster</h4>
+            <p>Four scoops with a brownie, a cookie, banana, hot fudge, whipped cream and four more toppings. Good for sharing.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Vermonster</h4>
+            <p>Twenty scoops with hot fudge, banana, cookies, brownies and every topping you love.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Waffle Cone Sundae</h4>
+            <p>Any flavour with hot fudge, whipped cream and a topping in a fresh-baked waffle cone.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="menu-sec menu-sec--plain" id="shakes" data-section="shakes" aria-labelledby="h-shakes">
+      <h2 id="h-shakes">Shakes</h2>
+      <div class="menu-group" data-group>
+        <h3 class="visually-hidden">Shakes</h3>
+        <ul class="flv-list">
+          <li data-family="" data-nondairy="no">
+            <h4>Addicted to Chocolate</h4>
+            <p>Chocolate Fudge Brownie and Chocolate Therapy.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Caramel Macchiato</h4>
+            <p>Coffee, Coffee BuzzBuzzBuzz and Triple Caramel Chunk.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Cookie Cookie</h4>
+            <p>Chocolate Chip Cookie Dough and Milk &amp; Cookies.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Create Your Own</h4>
+            <p>Pick any two flavours and we blend them.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Half Baked</h4>
+            <p>Chocolate Chip Cookie Dough and Milk &amp; Cookies.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Mint Cookie</h4>
+            <p>Mint Chocolate Chunk and Sweet Cream &amp; Cookies.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Strawberry Cheesecake</h4>
+            <p>Strawberry and Strawberry Cheesecake.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="treats">
+    <section class="menu-sec menu-sec--plain menu-sec--small" id="slushes" data-section="slushes" aria-labelledby="h-slushes">
+      <h2 id="h-slushes">Sorbet slushes</h2>
+      <div class="menu-group" data-group>
+        <h3 class="visually-hidden">Sorbet slushes</h3>
+        <ul class="flv-list">
+          <li data-family="" data-nondairy="no">
+            <h4>Berry Berry Extraordinary</h4>
+            <p>Sorbet slush.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Lemonade</h4>
+            <p>Sorbet slush.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="menu-sec menu-sec--plain menu-sec--small" id="bars" data-section="bars" aria-labelledby="h-bars">
+      <h2 id="h-bars">Ice cream bars</h2>
+      <div class="menu-group" data-group>
+        <h3 class="visually-hidden">Ice cream bars</h3>
+        <ul class="flv-list">
+          <li data-family="chocolate" data-nondairy="no">
+            <h4>Chocolate Fudge Brownie</h4>
+            <p>Chocolate and brownies in a chocolatey coating with cookie pieces.</p>
+          </li>
+          <li data-family="cookie" data-nondairy="no">
+            <h4>Cookie Dough</h4>
+            <p>Vanilla and cookie dough in a chocolatey coating with cookie pieces.</p>
+          </li>
+          <li data-family="caramel chocolate" data-nondairy="no">
+            <h4>PB Pretzel</h4>
+            <p>Peanut butter in a chocolatey coating with pretzel pieces.</p>
+          </li>
+          <li data-family="fruit" data-nondairy="no">
+            <h4>Strawberry Cheesecake</h4>
+            <p>Cheesecake and strawberry in a white chocolatey coating with graham pieces.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="menu-sec menu-sec--plain menu-sec--small" id="dough" data-section="dough" aria-labelledby="h-dough">
+      <h2 id="h-dough">Dough chunks</h2>
+      <div class="menu-group" data-group>
+        <h3 class="visually-hidden">Dough chunks</h3>
+        <ul class="flv-list">
+          <li data-family="" data-nondairy="no">
+            <h4>Chocolate Chip Cookie Dough</h4>
+            <p>Bite-size chocolate chocolate chip cookie dough.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Half Baked</h4>
+            <p>Bite-size cookie dough and fudge brownies.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Peanut Butter</h4>
+            <p>Bite-size peanut butter cookie dough with mini peanut butter cups.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="menu-sec menu-sec--plain menu-sec--small" id="doggie" data-section="doggie" aria-labelledby="h-doggie">
+      <h2 id="h-doggie">Doggie desserts</h2>
+      <div class="menu-group" data-group>
+        <h3 class="visually-hidden">Doggie desserts</h3>
+        <ul class="flv-list">
+          <li data-family="" data-nondairy="no">
+            <h4>Pontch’s Mix</h4>
+            <p>Frozen dog treat with peanut butter and pretzel swirls.</p>
+          </li>
+          <li data-family="" data-nondairy="no">
+            <h4>Rosie’s Batch</h4>
+            <p>Frozen dog treat with pumpkin and mini cookies.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
     </div>
 
-    <p class="flv-empty" data-empty hidden>No flavours match those filters. Pick “All Flavours” or untick “Non-Dairy Only” to see more.</p>
-
-    <button class="more-toggle" type="button" aria-expanded="true" aria-controls="more-flavours" data-more-toggle hidden>
-      <span class="more-toggle__pill"><span data-more-label>Fewer flavours</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-    </button>
+    <p class="flv-empty" data-empty hidden>Nothing on the menu matches those choices. Pick “Whole menu” and “All flavours”, or untick “Non-Dairy Only”, to see more.</p>
   </main>
 
   <footer class="site-foot">
