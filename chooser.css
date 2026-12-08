@@ -73,9 +73,9 @@ body { background: var(--color-paper); color: var(--color-ink); }
 /* Ben & Jerry's half */
 .half--bj { background: var(--color-bj-sky); color: var(--color-bj-ink); }
 .half--bj .half__town { font-family: var(--font-outlier); font-weight: 400; font-size: clamp(1.15rem, 1.4vw, 1.4rem); }
-.pick-btn--bj { border: 3px solid var(--color-bj-ink); background: var(--color-bj-sun); color: var(--color-bj-ink); box-shadow: 0 6px 0 var(--color-bj-ink); }
-.pick-btn--bj:hover { background: var(--color-bj-sun-2); transform: translateY(-4px); box-shadow: 0 10px 0 var(--color-bj-ink), 0 0 0 8px var(--color-glow); }
-.pick-btn--bj:active { box-shadow: 0 2px 0 var(--color-bj-ink); }
+.pick-btn--bj { border: 3px solid var(--color-bj-ink); background: var(--color-bj-sun); color: var(--color-bj-ink); box-shadow: 0 0 0 0 var(--color-glow); }
+.pick-btn--bj:hover { background: var(--color-bj-sun-2); transform: translateY(-4px); box-shadow: 0 0 0 8px var(--color-glow); }
+.pick-btn--bj:active { box-shadow: 0 0 0 5px var(--color-glow); }
 .cloud { position: absolute; z-index: 0; pointer-events: none; }
 .cloud path { fill: var(--color-bj-cloud); }
 .hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(120px, 20vh, 190px); z-index: 1; }
